@@ -7,7 +7,7 @@ name = "pindle"
 version = "0.1.0"
 description = "Convert boxed PDF textbook pages into relowable EPUB."
 requires-python = ">=3.11"
-dependencies = ["pydantic>=2.6"]
+dependencies = ["pydantic>=2.6", "ebooklib>=0.18"]
 
 [project.optional-dependencies]
 dev = [

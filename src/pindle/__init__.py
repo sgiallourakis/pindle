@@ -3,6 +3,8 @@
 from .geometry import PixelRect, from_pixels, to_pixel_ints, to_pixels
 from .rendering import DEFAULT_DPI, crop_box, render_pdf
 from .storage import ProjectStore, StorageError
+from .extraction import extract_text
+from .assembler import build_epub, populate_content
 from .model import (
     BookMetadata,
     BoundingBox,
@@ -24,9 +26,11 @@ __all__ = [
     "BoundingBox",
     "Box",
     "BoxType",
+    "build_epub",
     "ContentBlock",
     "Correction",
     "DEFAULT_DPI",
+    "extract_text",
     "Page",
     "PixelRect",
     "Project",
@@ -36,6 +40,7 @@ __all__ = [
     "RenderStrategy",
     "StorageError",
     "crop_box",
+    "populate_content",
     "from_pixels",
     "render_pdf",
     "to_pixel_ints",
