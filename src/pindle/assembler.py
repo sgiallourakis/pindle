@@ -25,6 +25,7 @@ from .extraction import extract_text
 from .model import BoxType, Project
 from .rendering import crop_box
 from .storage import ProjectStore
+from .reflow import reflow_text
 
 _TEXT_TYPES = {BoxType.PROSE, BoxType.HEADING, BoxType.CAPTION}
 _IMAGE_TYPES = {BoxType.FIGURE, BoxType.EQUATION, BoxType.TABLE}
@@ -34,7 +35,10 @@ def populate_content(document, store: ProjectStore, project: Project) -> None:
     image-boxes."""
     for page, box in project.iter_boxes():
         if box.type in _TEXT_TYPES:
-            box.content.text = extract_text(document, page, box)
+            text = extract_text(document, page, box)
+            if box.type in (BoxType.PROSE, BoxType.CAPTION):
+                text = reflow_text(text)
+            box.content.text = text
         else:
             crop_box(store, page, box) #3 writes the PNG under the store's crops/
             box.content.image_path = store.crop_image_relpath(page.index, box.order)
